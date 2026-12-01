@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="280" viewBox="0 0 880 280" role="img" aria-label="cloud-drift-diff terminal preview">
+  <rect width="880" height="280" rx="12" fill="#ffffff"/>
+  <rect x="16" y="16" width="848" height="248" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <!-- Window Header -->
+  <line x1="16" y1="52" x2="864" y2="52" stroke="#d0d7de" stroke-width="1"/>
+  <circle cx="38" cy="34" r="5.5" fill="#cf222e"/>
+  <circle cx="56" cy="34" r="5.5" fill="#9a6700"/>
+  <circle cx="74" cy="34" r="5.5" fill="#1a7f37"/>
+  <text x="96" y="38" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">cloud-drift-diff diff --baseline baseline.json --live live.json --patch patch.json</text>
+  <rect x="748" y="23" width="100" height="22" rx="11" fill="#0969da" fill-opacity="0.1" stroke="#0969da" stroke-width="1"/>
+  <text x="798" y="38" text-anchor="middle" fill="#0969da" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10.5" font-weight="600">RFC 6902 PATCH</text>
+
+  <!-- Drift Rows -->
+  <text x="36" y="76" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">SEVERITY    JSON POINTER (RFC 6901)             LIVE VALUE       BASELINE TARGET</text>
+
+  <rect x="36" y="86" width="808" height="26" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-width="0.8"/>
+  <text x="46" y="103" fill="#cf222e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700">CRITICAL</text>
+  <text x="128" y="103" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">/aws/sg/ingress/0/cidr</text>
+  <text x="412" y="103" fill="#cf222e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">"0.0.0.0/0"</text>
+  <text x="536" y="103" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">-&gt;</text>
+  <text x="568" y="103" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">"10.0.0.0/8"</text>
+
+  <rect x="36" y="116" width="808" height="26" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-width="0.8"/>
+  <text x="46" y="133" fill="#cf222e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700">CRITICAL</text>
+  <text x="128" y="133" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">/gcp/bucket/public_access</text>
+  <text x="412" y="133" fill="#cf222e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">true</text>
+  <text x="536" y="133" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">-&gt;</text>
+  <text x="568" y="133" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">false</text>
+
+  <rect x="36" y="146" width="808" height="26" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-width="0.8"/>
+  <text x="46" y="163" fill="#9a6700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700">HIGH</text>
+  <text x="128" y="163" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">/m365/ca/require_mfa</text>
+  <text x="412" y="163" fill="#9a6700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">false</text>
+  <text x="536" y="163" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">-&gt;</text>
+  <text x="568" y="163" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">true</text>
+
+  <rect x="36" y="176" width="808" height="26" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-width="0.8"/>
+  <text x="46" y="193" fill="#0969da" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700">MEDIUM</text>
+  <text x="128" y="193" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">/azure/dns/ttl_seconds</text>
+  <text x="412" y="193" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">300</text>
+  <text x="536" y="193" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">-&gt;</text>
+  <text x="568" y="193" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">3600</text>
+
+  <!-- Bottom Verification Bar -->
+  <rect x="36" y="216" width="808" height="32" rx="6" fill="#1a7f37" fill-opacity="0.1" stroke="#1a7f37" stroke-opacity="0.4"/>
+  <text x="52" y="236" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600">$ cloud-drift-diff apply-patch --live live.json --patch patch.json --baseline baseline.json  |  0 remaining drift</text>
+</svg>

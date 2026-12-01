@@ -1,6 +1,15 @@
 # cloud-drift-diff
 
+[![CI](https://github.com/Kaathihan/cloud-drift-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/Kaathihan/cloud-drift-diff/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Kaathihan/cloud-drift-diff/actions/workflows/codeql.yml/badge.svg)](https://github.com/Kaathihan/cloud-drift-diff/actions/workflows/codeql.yml)
+
 **Multi-Cloud / IaC Live-vs-Baseline Drift & Minimal Remediation Patch Generator**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img alt="cloud-drift-diff terminal preview" src="assets/hero-dark.svg" width="880">
+</picture>
 
 `cloud-drift-diff` is a zero-dependency Python 3.11+ CLI tool that performs deep structural diffing between IaC/cloud **baseline** and **live** JSON state snapshots (AWS, Azure, GCP, M365), classifies security risk severity, and generates minimal, reversible **RFC 6902 JSON Patch** operations to restore live state back to baseline.
 
@@ -72,6 +81,23 @@ cloud-drift-diff apply-patch \
   --out remediated.json \
   --baseline ./sample/baseline.json
 ```
+
+## Field Use Cases
+
+### 1. Catching Emergency Console Hotfixes & Open-World Security Groups
+- **Scenario**: An engineer opens `0.0.0.0/0` on an AWS security group or toggles public bucket access during an incident, bypassing Terraform/IaC.
+- **Command**: `cloud-drift-diff diff --baseline baseline.json --live live.json --md drift.md --patch patch.json`
+- **Outcome**: Flags the exposure as `CRITICAL` in `drift.md` and emits the exact minimal RFC 6902 `replace`/`remove` operations in `patch.json` to restore the hardened state.
+
+### 2. M365 Conditional Access & Entra ID Baseline Enforcement
+- **Scenario**: MSP security operations need to verify that tenant Conditional Access and MFA settings have not drifted from the hardened gold standard.
+- **Command**: `cloud-drift-diff diff --baseline m365-gold.json --live m365-live.json --json drift.json --patch m365-fix.json`
+- **Outcome**: Isolates `HIGH`-severity MFA or TLS downgrades with RFC 6901 JSON Pointers for deterministic review and ticketing.
+
+### 3. Closed-Loop Remediation Verification Before Closing an Incident
+- **Scenario**: After applying a remediation patch to a live state export, SecOps must prove zero remaining configuration drift.
+- **Command**: `cloud-drift-diff apply-patch --live live.json --patch patch.json --out remediated.json --baseline baseline.json`
+- **Outcome**: Applies the patch deterministically and verifies `remediated.json` against `baseline.json` with zero remaining drift.
 
 ## Development & Testing
 
