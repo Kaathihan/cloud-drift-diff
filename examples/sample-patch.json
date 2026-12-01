@@ -1,0 +1,59 @@
+[
+  {
+    "op": "replace",
+    "path": "/aws/security_groups/0/ingress/1/cidr",
+    "value": "10.20.0.0/16"
+  },
+  {
+    "op": "replace",
+    "path": "/aws/security_groups/0/ingress/1/description",
+    "value": "Bastion SSH"
+  },
+  {
+    "op": "replace",
+    "path": "/aws/s3_buckets/0/block_public_acls",
+    "value": true
+  },
+  {
+    "op": "replace",
+    "path": "/aws/s3_buckets/0/tags/owner",
+    "value": "platform-sec"
+  },
+  {
+    "op": "remove",
+    "path": "/aws/iam_policies/0/actions/2"
+  },
+  {
+    "op": "replace",
+    "path": "/azure/storage_accounts/0/public_access",
+    "value": false
+  },
+  {
+    "op": "replace",
+    "path": "/azure/storage_accounts/0/min_tls_version",
+    "value": "TLS1_2"
+  },
+  {
+    "op": "remove",
+    "path": "/azure/storage_accounts/0/tags/ad_hoc_note"
+  },
+  {
+    "op": "remove",
+    "path": "/gcp/gcs_buckets/0/iam_bindings/0/members/1"
+  },
+  {
+    "op": "replace",
+    "path": "/gcp/cloud_dns/records/0/ttl",
+    "value": 300
+  },
+  {
+    "op": "replace",
+    "path": "/m365/conditional_access/block_legacy_auth",
+    "value": true
+  },
+  {
+    "op": "replace",
+    "path": "/m365/conditional_access/allowed_tls_min",
+    "value": "TLSv1.2"
+  }
+]

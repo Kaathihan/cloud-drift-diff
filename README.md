@@ -99,6 +99,19 @@ cloud-drift-diff apply-patch \
 - **Command**: `cloud-drift-diff apply-patch --live live.json --patch patch.json --out remediated.json --baseline baseline.json`
 - **Outcome**: Applies the patch deterministically and verifies `remediated.json` against `baseline.json` with zero remaining drift.
 
+## Runnable Examples
+
+Self-contained demo scripts and sample outputs are available in [`examples/`](examples/):
+
+- [`examples/demo.sh`](examples/demo.sh) — macOS/Linux bash script that runs `init-sample` and `diff` in a temporary directory.
+- [`examples/demo.ps1`](examples/demo.ps1) — Windows PowerShell equivalent.
+- [`examples/sample-drift-report.md`](examples/sample-drift-report.md) — Sample multi-cloud drift & remediation report.
+- [`examples/sample-patch.json`](examples/sample-patch.json) — Sample minimal RFC 6902 remediation patch.
+
+```bash
+./examples/demo.sh
+```
+
 ## Development & Testing
 
 ```bash
