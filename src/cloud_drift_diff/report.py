@@ -15,7 +15,8 @@ def _format_value(value: Any, max_len: int = 60) -> str:
     raw = json.dumps(value, separators=(",", ":"))
     if len(raw) > max_len:
         raw = raw[: max_len - 3] + "..."
-    return f"`{raw.replace('|', '\\|')}`"
+    escaped = raw.replace("|", "\\|")
+    return f"`{escaped}`"
 
 
 def render_markdown(report: DriftReport) -> str:
